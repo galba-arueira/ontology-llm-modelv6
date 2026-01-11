@@ -1,0 +1,123 @@
+# OIC-v6 SWRL Rules for Entity Resolution and Inference
+# Sintaxe simplificada compatível com RDF parsers
+
+@prefix : <http://www.lrge.systems/ontologies/oic#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
+
+#################################################################
+#    SWRL RULES (Semantic Web Rule Language)
+#    Nota: Estas regras devem ser processadas por um reasoner 
+#    compatível com SWRL (ex: Pellet, HermiT com DL-safe rules)
+#################################################################
+
+# RULE 1: Entity Resolution via Shared Phone Number
+# Se duas pessoas diferentes compartilham o MESMO telefone, então são a mesma entidade
+:EntityResolutionByPhoneRule a swrl:Imp ;
+    rdfs:label "Entity Resolution by Shared Phone"@en ;
+    rdfs:comment "Se ?pessoa1 e ?pessoa2 compartilham :telefone, então ?pessoa1 :mesmaEntidadeQue ?pessoa2"@pt ;
+    swrl:body (
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :telefone ;
+          swrl:argument1 :var-pessoa1 ;
+          swrl:argument2 :var-tel
+        ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :telefone ;
+          swrl:argument1 :var-pessoa2 ;
+          swrl:argument2 :var-tel
+        ]
+        [ a swrl:DifferentIndividualsAtom ;
+          swrl:argument1 :var-pessoa1 ;
+          swrl:argument2 :var-pessoa2
+        ]
+    ) ;
+    swrl:head (
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :mesmaEntidadeQue ;
+          swrl:argument1 :var-pessoa1 ;
+          swrl:argument2 :var-pessoa2
+        ]
+    ) .
+
+# RULE 2: Ransomware Classification by Technical Characteristics
+# Se um Crime usa criptografia E exige pagamento em cripto, então é Ransomware
+:RansomwareClassificationRule a swrl:Imp ;
+    rdfs:label "Ransomware AutoClassification"@en ;
+    rdfs:comment "Se ?crime :usaCriptografia true E :exigePagamentoEmCripto true, então ?crime a :Ransomware"@pt ;
+    swrl:body (
+        [ a swrl:ClassAtom ;
+          swrl:classPredicate :Crime ;
+          swrl:argument1 :var-crime
+        ]
+        [ a swrl:DatavaluedPropertyAtom ;
+          swrl:propertyPredicate :usaCriptografia ;
+          swrl:argument1 :var-crime ;
+          swrl:argument2 "true"^^xsd:boolean
+        ]
+        [ a swrl:DatavaluedPropertyAtom ;
+          swrl:propertyPredicate :exigePagamentoEmCripto ;
+          swrl:argument1 :var-crime ;
+          swrl:argument2 "true"^^xsd:boolean
+        ]
+    ) ;
+    swrl:head (
+        [ a swrl:ClassAtom ;
+          swrl:classPredicate :Ransomware ;
+          swrl:argument1 :var-crime
+        ]
+    ) .
+
+# RULE 3: High-Confidence Entity Resolution (CPF + Biometry Match)
+# Se duas pessoas compartilham CPF E biometria facial, então confiança = 0.99
+:HighConfidenceResolutionRule a swrl:Imp ;
+    rdfs:label "High-Confidence Entity Resolution"@en ;
+    rdfs:comment "Se ?pessoa1 e ?pessoa2 compartilham :cpf E :hashBiometria, confiança = 0.99"@pt ;
+    swrl:body (
+        [ a swrl:DatavaluedPropertyAtom ;
+          swrl:propertyPredicate :cpf ;
+          swrl:argument1 :var-pessoa1 ;
+          swrl:argument2 :var-cpfValue
+        ]
+        [ a swrl:DatavaluedPropertyAtom ;
+          swrl:propertyPredicate :cpf ;
+          swrl:argument1 :var-pessoa2 ;
+          swrl:argument2 :var-cpfValue
+        ]
+        [ a swrl:DatavaluedPropertyAtom ;
+          swrl:propertyPredicate :hashBiometria ;
+          swrl:argument1 :var-pessoa1 ;
+          swrl:argument2 :var-bioHash
+        ]
+        [ a swrl:DatavaluedPropertyAtom ;
+          swrl:propertyPredicate :hashBiometria ;
+          swrl:argument1 :var-pessoa2 ;
+          swrl:argument2 :var-bioHash
+        ]
+    ) ;
+    swrl:head (
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :mesmaEntidadeQue ;
+          swrl:argument1 :var-pessoa1 ;
+          swrl:argument2 :var-pessoa2
+        ]
+        [ a swrl:DatavaluedPropertyAtom ;
+          swrl:propertyPredicate :confidenciaDesambiguacao ;
+          swrl:argument1 :var-pessoa1 ;
+          swrl:argument2 "0.99"^^xsd:float
+        ]
+    ) .
+
+#################################################################
+#    VARIÁVEIS SWRL (Declarações Auxiliares)
+#################################################################
+
+:var-pessoa1 a swrl:Variable .
+:var-pessoa2 a swrl:Variable .
+:var-tel a swrl:Variable .
+:var-crime a swrl:Variable .
+:var-cpfValue a swrl:Variable .
+:var-bioHash a swrl:Variable .

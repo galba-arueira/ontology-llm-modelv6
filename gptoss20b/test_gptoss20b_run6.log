@@ -1,0 +1,131 @@
+Iniciando testes. Log completo em: /home/galba.arueira/test_gptoss20b_run6.log
+Carregando modelo de /home/galba.arueira/models/gpt-oss-20b (CPU, float32)...
+
+🧪 Testes de geração de Cypher com GPT-OSS-20B
+
+
+================================================================================
+Teste 1: Busca simples de pessoa por CPF
+Pergunta: Buscar pessoa com CPF 123.456.789-00
+
+Resposta bruta do modelo:
+analysisWe need to respond with a JSON containing a Cypher query that finds a TargetPerson with cpf 123.456.789-00. Use parameter for cpf. Query: MATCH (t:TargetPerson)-[:hasPhoneNumber]->(ph:PhoneNumber)... Actually cpf is property of TargetPerson. So MATCH (t:TargetPerson) WHERE t.cpf = $cpf RETURN t. But cpf is LIST type. In schema: cpf (LIST). So we should use ANY? In Neo4j, if property is list, equality will match if list contains the value? Actually if property is a list, you can use 't.cpf = $cpf' will check if list equals? It will only match if list equals exactly. For list membership, use 'any(x IN t.cpf WHERE x = $cpf)'. But typical usage is to store as list but use 't.cpf = $cpf' might not match. Safer to use 'any(c IN t.cpf WHERE c = $cpf)'. Use parameter.
+
+Thus query: MATCH (t:TargetPerson) WHERE any(c IN t.cpf WHERE c = $cpf) RETURN t. Or maybe use 't.cpf = $cpf' if it's a single value list. But better to use any. Provide parameters: "cpf": "123.456.789-00" string.
+
+Return t.
+
+Add explanation.
+
+Notes: none.
+
+Thus JSON.assistantfinal{"cypher":"MATCH (t:TargetPerson) WHERE any(c IN t.cpf WHERE c = $cpf) RETURN t","parameters":{"cpf":"cpf da pessoa, STRING"},"explanation":"A query procura por nós :TargetPerson cujo atributo cpf contém o valor informado, retornando o nó correspondente.","notes":""}
+
+Cypher extraído:
+{"cypher":"MATCH (t:TargetPerson) WHERE any(c IN t.cpf WHERE c = $cpf) RETURN t","parameters":{"cpf":"cpf da pessoa, STRING"},"explanation":"A query procura por nós :TargetPerson cujo atributo cpf contém o valor informado, retornando o nó correspondente.","notes":""}
+
+  ❌ Fragmento esperado não encontrado: '12345678900'
+  ❌ FALHOU
+
+================================================================================
+Teste 2: Busca simples de telefone
+Pergunta: Localizar telefone (11) 99988-7766
+
+Resposta bruta do modelo:
+analysisWe need to interpret the question: "Localizar telefone (11) 99988-7766". Portuguese: "Locate phone (11) 99988-7766". So they want to find the phone number node with that phoneNumberValue. We need to return the phone number node. The query should match PhoneNumber node with phoneNumberValue = $phoneNumber. Since phoneNumberValue is LIST, but we can match with IN or just equality? In Neo4j, if property is a list, equality will match if the list contains the value? I think equality matches exact list. So better use IN? But we can use WHERE ph.phoneNumberValue = $phoneNumber. But if it's list, maybe we should use WHERE $phoneNumber IN ph.phoneNumberValue. We'll use IN.
+
+Return phone node? The query can return the phone node. The question just says "Localizar telefone". So we can match and return the node. Provide parameters: phoneNumber. We need to use the label :PhoneNumber. The query:
+
+MATCH (ph:PhoneNumber)
+WHERE $phoneNumber IN ph.phoneNumberValue
+RETURN ph
+
+We might also want to return properties like phoneNumberValue, localName, uri. But they didn't specify. Just find the phone.
+
+So JSON:
+
+{
+ "cypher": "MATCH (ph:PhoneNumber) WHERE $phoneNumber IN ph.phoneNumberValue RETURN ph",
+ "parameters": {"phoneNumber": "número de telefone, STRING"},
+ "explanation": "...",
+ "notes": ""
+}
+
+Let's craft explanation: "A query que procura um nó :PhoneNumber cujo valor da propriedade phoneNumberValue contém o número fornecido, retornando o nó completo."
+
+Check if we need to use param name phoneNumber. Good.
+
+Return ph.
+
+Ok.assistantfinal{
+  "cypher": "MATCH (ph:PhoneNumber) WHERE $phoneNumber IN ph.phoneNumberValue RETURN ph",
+  "parameters": {
+    "phoneNumber": "número de telefone, STRING"
+  },
+  "explanation": "A query procura um nó :PhoneNumber cujo campo phoneNumberValue inclui o número fornecido e retorna o nó completo.",
+  "notes": ""
+}
+
+Cypher extraído:
+{
+  "cypher": "MATCH (ph:PhoneNumber) WHERE $phoneNumber IN ph.phoneNumberValue RETURN ph",
+  "parameters": {
+    "phoneNumber": "número de telefone, STRING"
+  },
+  "explanation": "A query procura um nó :PhoneNumber cujo campo phoneNumberValue inclui o número fornecido e retorna o nó completo.",
+  "notes": ""
+}
+
+  ❌ Fragmento esperado não encontrado: '11999887766'
+  ❌ FALHOU
+
+================================================================================
+Teste 3: Busca simples de caso por número
+Pergunta: Buscar caso 1234
+
+Resposta bruta do modelo:
+analysisThe user asks: "Buscar caso 1234". That means "search case 1234". The question is likely to retrieve case information for caseNumber 1234. We need to generate a Cypher query that matches a Case node with caseNumber property equal to "1234". The property is caseNumber (LIST, STRING). We need to use parameter. We should use parameter e.g. $caseNumber. The query might be:
+
+MATCH (c:Case {caseNumber: $caseNumber}) RETURN c
+
+But caseNumber is a LIST property. So equality check may need to use $caseNumber as part of list? In Neo4j, if property is a list, you can query with list contains? Actually you can match list property with exact list? For a single string value in a list, you can match with exact list: [ "1234" ]? But the schema says caseNumber is LIST, STRING, indexed, unique. That suggests it's a list of strings but unique, so maybe it's a single element list. But we can query with a list. We can use:
+
+MATCH (c:Case) WHERE $caseNumber IN c.caseNumber RETURN c
+
+This ensures we find case where caseNumber list contains the value. That's safer.
+
+So Cypher: MATCH (c:Case) WHERE $caseNumber IN c.caseNumber RETURN c
+
+Parameters: caseNumber: "1234", type STRING.
+
+Explain: The query returns the Case node with caseNumber 1234. No other restrictions.
+
+We need to output JSON. Let's produce:
+
+{
+  "cypher": "MATCH (c:Case) WHERE $caseNumber IN c.caseNumber RETURN c",
+  "parameters": {
+    "caseNumber": "1234"
+  },
+  "explanation": "Busca o nó Case cujo caseNumber contém o valor 1234 e devolve o nó completo.",
+  "notes": ""
+}
+
+But we should follow guidelines: parameters description: "nomeParametro1": "descrição do que representa e tipo esperado". So we should include description. So "caseNumber": "valor do número do caso, STRING". Provide description. But in example earlier they used "phoneNumber" as key and description. So we can do:
+
+"parameters": {
+  "caseNumber": "valor do número do caso, STRING"
+}
+
+Yes.
+
+Return JSON. Ensure no markdown.assistantfinal{"cypher":"MATCH (c:Case) WHERE $caseNumber IN c.caseNumber RETURN c","parameters":{"caseNumber":"valor do número do caso, STRING"},"explanation":"Busca o nó Case cujo caseNumber contém o valor 1234 e devolve o nó completo.","notes":""}
+
+Cypher extraído:
+{"cypher":"MATCH (c:Case) WHERE $caseNumber IN c.caseNumber RETURN c","parameters":{"caseNumber":"valor do número do caso, STRING"},"explanation":"Busca o nó Case cujo caseNumber contém o valor 1234 e devolve o nó completo.","notes":""}
+
+  ✅ PASSOU
+
+================================================================================
+Teste 4: Dono de veículo por placa (3-hop)
+Pergunta: Quem é o dono do veículo de placa ABC-1D23?

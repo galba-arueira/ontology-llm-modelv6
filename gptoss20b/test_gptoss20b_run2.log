@@ -1,0 +1,272 @@
+Iniciando testes. Log completo em: /home/galba.arueira/test_gptoss20b_run2.log
+Carregando modelo de /home/galba.arueira/models/gpt-oss-20b (CPU, float32)...
+
+🧪 Testes de geração de Cypher com GPT-OSS-20B
+
+
+================================================================================
+Teste 1: Busca simples de pessoa por CPF
+Pergunta: Buscar pessoa com CPF 123.456.789-00
+
+Resposta bruta do modelo:
+analysisWe need to generate a Cypher query that searches for a TargetPerson with cpf "123.456.789-00". We should use parameter. Query: MATCH (t:TargetPerson)-[:hasPhoneNumber]->(ph:PhoneNumber)?? Wait cpf is property of TargetPerson. So just MATCH (t:TargetPerson {cpf: $cpf}) RETURN t. But cpf is LIST property. Use list contains? In schema, cpf is LIST. So property is list of strings. To match a value in list, we can use ANY? For Cypher, if property is list, we can use `t.cpf CONTAINS $cpf` or `any(c in t.cpf where c = $cpf)`? Actually property is LIST, but may be stored as list of strings. So we can use `t.cpf CONTAINS $cpf`? That checks substring? For list, we can use `any(c in t.cpf where c = $cpf)`. But simpler: use `WHERE $cpf IN t.cpf`. That works. So query:
+
+MATCH (t:TargetPerson)
+WHERE $cpf IN t.cpf
+RETURN t
+
+Parameters: cpf: "123.456.789-00" (STRING). Provide explanation. No notes.
+
+Return JSON.assistantfinal{
+  "cypher": "MATCH (t:TargetPerson)\nWHERE $cpf IN t.cpf\nRETURN t",
+  "parameters": {
+    "cpf": "cpf da pessoa, STRING"
+  },
+  "explanation": "Busca no grafo todos os nós :TargetPerson cujo atributo cpf contém o valor fornecido, retornando o nó completo.",
+  "notes": ""
+}
+
+Cypher extraído:
+{
+  "cypher": "MATCH (t:TargetPerson)\nWHERE $cpf IN t.cpf\nRETURN t",
+  "parameters": {
+    "cpf": "cpf da pessoa, STRING"
+  },
+  "explanation": "Busca no grafo todos os nós :TargetPerson cujo atributo cpf contém o valor fornecido, retornando o nó completo.",
+  "notes": ""
+}
+
+  ❌ Fragmento esperado não encontrado: '12345678900'
+  ❌ FALHOU
+
+================================================================================
+Teste 2: Busca simples de telefone
+Pergunta: Localizar telefone (11) 99988-7766
+
+Resposta bruta do modelo:
+analysisWe need to answer: "Localizar telefone (11) 99988-7766". Means find phone number (11) 99988-7766. We need to query PhoneNumber node with phoneNumberValue equal to "(11) 99988-7766". Use parameter. Should return maybe the phone number node or the associated target person? The question: "Localizar telefone (11) 99988-7766". It could ask to locate the phone number node. We'll match PhoneNumber with phoneNumberValue. We could also return the target person. But the simplest: MATCH (ph:PhoneNumber {phoneNumberValue: $phone}) RETURN ph. Use parameter phone. According to schema: phoneNumberValue is LIST. So equality matches list element? In Cypher, property is list; we need to match list containing the string. Use ph.phoneNumberValue = $phone? Actually property is list; to match list containing value, use ph.phoneNumberValue = $phone? That expects list. We could use ANY or IN. Use ANY(x IN ph.phoneNumberValue WHERE x = $phone). But easier: MATCH (ph:PhoneNumber) WHERE $phone IN ph.phoneNumberValue RETURN ph. That returns phone node.
+
+Return also maybe the target person: MATCH (ph:PhoneNumber) WHERE $phone IN ph.phoneNumberValue OPTIONAL MATCH (t:TargetPerson)-[:hasPhoneNumber]->(ph) RETURN ph, t. That might be more useful.
+
+The question is just locate the phone. So just return phone node. Provide parameter description: "phone" "telefone no formato (11) 99988-7766, STRING".
+
+Thus JSON.
+
+Let's craft query: MATCH (ph:PhoneNumber) WHERE $phone IN ph.phoneNumberValue RETURN ph. Use parameter phone.
+
+We need to include parameters object.
+
+explanation: query finds phone number node with that value.
+
+notes: none.
+
+Let's produce JSON.assistantfinal{
+  "cypher": "MATCH (ph:PhoneNumber) WHERE $phone IN ph.phoneNumberValue RETURN ph",
+  "parameters": {
+    "phone": "telefone no formato (11) 99988-7766, STRING"
+  },
+  "explanation": "A query procura o nó :PhoneNumber que contém o número informado na lista de valores phoneNumberValue e retorna esse nó.",
+  "notes": ""
+}
+
+Cypher extraído:
+{
+  "cypher": "MATCH (ph:PhoneNumber) WHERE $phone IN ph.phoneNumberValue RETURN ph",
+  "parameters": {
+    "phone": "telefone no formato (11) 99988-7766, STRING"
+  },
+  "explanation": "A query procura o nó :PhoneNumber que contém o número informado na lista de valores phoneNumberValue e retorna esse nó.",
+  "notes": ""
+}
+
+  ❌ Fragmento esperado não encontrado: '11999887766'
+  ❌ FALHOU
+
+================================================================================
+Teste 3: Busca simples de caso por número
+Pergunta: Buscar caso 1234
+
+Resposta bruta do modelo:
+analysisWe need to respond to user query: "Buscar caso 1234" (search case 1234). We must generate Cypher query to find case with caseNumber 1234. Use parameters. The schema: Case node has property caseNumber (LIST). So we need to match (c:Case) where c.caseNumber = $caseNumber. But caseNumber is LIST, but we treat as string equality? The property is LIST of strings, but likely only one element. We can use c.caseNumber = $caseNumber or maybe ANY? But we should match property equality. Use parameter caseNumber.
+
+Return something? Query just matches. Provide parameters: caseNumber: "1234" (STRING). Explanation. No notes. JSON.
+
+Let's produce:
+
+{
+  "cypher": "MATCH (c:Case) WHERE c.caseNumber = $caseNumber RETURN c",
+  "parameters": {
+    "caseNumber": "1234 (STRING)"
+  },
+  "explanation": "Busca o nó Case cujo caseNumber corresponde ao parâmetro fornecido e devolve o nó completo.",
+  "notes": ""
+}
+
+Check if we need to return specific fields? The question is ambiguous. Provide full node. Should be fine.
+
+Let's output JSON.assistantfinal{
+  "cypher": "MATCH (c:Case) WHERE c.caseNumber = $caseNumber RETURN c",
+  "parameters": {
+    "caseNumber": "1234 (STRING)"
+  },
+  "explanation": "Busca o nó Case cujo caseNumber corresponde ao parâmetro fornecido e devolve o nó completo.",
+  "notes": ""
+}
+
+Cypher extraído:
+{
+  "cypher": "MATCH (c:Case) WHERE c.caseNumber = $caseNumber RETURN c",
+  "parameters": {
+    "caseNumber": "1234 (STRING)"
+  },
+  "explanation": "Busca o nó Case cujo caseNumber corresponde ao parâmetro fornecido e devolve o nó completo.",
+  "notes": ""
+}
+
+  ✅ PASSOU
+
+================================================================================
+Teste 4: Dono de veículo por placa (3-hop)
+Pergunta: Quem é o dono do veículo de placa ABC-1D23?
+
+Resposta bruta do modelo:
+analysisWe need to answer: "Quem é o dono do veículo de placa ABC-1D23?" That means find the owner (TargetPerson) of a vehicle whose license plate number is ABC-1D23.
+
+We have LicensePlate node with property licensePlateNumber (LIST). LicensePlate is connected to Vehicle via (v)-[:hasLicensePlate]->(lp). Then Vehicle is owned by TargetPerson via (t)-[:ownsVehicle]->(v). So we need to find t where t owns v where v has license plate with licensePlateNumber = ABC-1D23. Use parameter for plate number. The query: MATCH (lp:LicensePlate {licensePlateNumber: $plateNumber})<-[:hasLicensePlate]-(v:Vehicle)<-[:ownsVehicle]-(t:TargetPerson) RETURN t
+
+But property licensePlateNumber is LIST. For equality, we may match any element. In Neo4j, list property equality means entire list equals. But we can use ANY? But we can use `licensePlateNumber: $plateNumber` if property is a list of strings and we set param as string. That may not match if list contains multiple. But we can use `licensePlateNumber: $plateNumber` if list contains only that value. But better to use `licensePlateNumber: $plateNumber` as string; but if list, we can use `licensePlateNumber: $plateNumber` only if list is exactly that. For robust, we can use `licensePlateNumber: $plateNumber` if we know list contains that string; but we can also use `licensePlateNumber: $plateNumber` with `WHERE $plateNumber IN lp.licensePlateNumber`. That ensures any element matches. So we can do:
+
+MATCH (lp:LicensePlate)-[:isLicensePlateOf]->(v:Vehicle)<-[:ownsVehicle]-(t:TargetPerson)
+WHERE $plateNumber IN lp.licensePlateNumber
+RETURN t
+
+But note relationship from Vehicle to LicensePlate is `v)-[:hasLicensePlate]->(lp)` and from lp to v is `lp)-[:isLicensePlateOf]->(v)`. So we can match either direction. Use `lp)-[:isLicensePlateOf]->(v)`.
+
+Thus query:
+
+MATCH (lp:LicensePlate)-[:isLicensePlateOf]->(v:Vehicle)<-[:ownsVehicle]-(t:TargetPerson)
+WHERE $plateNumber IN lp.licensePlateNumber
+RETURN t
+
+Parameters: plateNumber: "plate number string, e.g., ABC-1D23".
+
+Explain: The query finds the license plate node with the specified number, then finds the vehicle associated, then finds the owner TargetPerson, and returns that person.
+
+We need to output JSON with keys: cypher, parameters, explanation, notes.
+
+The parameters object should include description: "plateNumber: plate number of the vehicle, STRING".
+
+Also, we need to return the person's data? The query returns t. We might want to return t.personFullName, cpf, etc. But the question: "Quem é o dono do veículo de placa ABC-1D23?" So returning t node is fine. But maybe we should return t.personFullName and cpf. But we can just return t. The query returns t.
+
+But to be safe, we can return t.personFullName, t.cpf, t.name, t.localName. But the requirement: "GERAR UMA QUERY CYPHER CORRETA que responda à pergunta". So returning the node is okay. But we can also specify fields.
+
+Better to return t.name or t.personFullName. But we can keep simple: RETURN t
+
+We can optionally project properties: RETURN t.personFullName AS name, t.cpf AS cpf.
+
+But the spec says "respond to the question" but not specify output. I think returning t is okay. But maybe they expect a query that returns the person node.
+
+We'll produce query:
+
+MATCH (lp:LicensePlate)-[:isLicensePlateOf]->(v:Vehicle)<-[:ownsVehicle]-(t:TargetPerson)
+WHERE $plateNumber IN lp.licensePlateNumber
+RETURN t
+
+Parameters: plateNumber: "plate number string, e.g., ABC-1D23".
+
+explanation: "The query matches a LicensePlate node whose licensePlateNumber list contains the provided plate number, then follows the isLicensePlateOf relationship to the Vehicle, and then follows the ownsVehicle relationship to find the TargetPerson who owns that vehicle. It returns the owner node."
+
+notes: maybe mention that licensePlateNumber is a list, so we use IN to match any element. No other notes.
+
+Thus JSON.assistantfinal{
+  "cypher": "MATCH (lp:LicensePlate)-[:isLicensePlateOf]->(v:Vehicle)<-[:ownsVehicle]-(t:TargetPerson)\nWHERE $plateNumber IN lp.licensePlateNumber\nRETURN t",
+  "parameters": {
+    "
+
+Cypher extraído:
+{
+  "cypher": "MATCH (lp:LicensePlate)-[:isLicensePlateOf]->(v:Vehicle)<-[:ownsVehicle]-(t:TargetPerson)\nWHERE $plateNumber IN lp.licensePlateNumber\nRETURN t",
+  "parameters": {
+    "
+
+  ❌ Fragmento esperado não encontrado: 'ABC1D23'
+  ❌ FALHOU
+
+================================================================================
+Teste 5: Mensagens WhatsApp de um telefone
+Pergunta: Buscar mensagens WhatsApp do telefone 21 98765-4321
+
+Resposta bruta do modelo:
+analysisWe need to answer: "Buscar mensagens WhatsApp do telefone 21 98765-4321". That means fetch WhatsApp messages that involve phone number 21 98765-4321. Likely messages sent by or to the person with that phone number. The schema: PhoneNumber nodes with property phoneNumberValue. TargetPerson nodes connected via :hasPhoneNumber. WhatsAppMessage nodes have :sentBy and :sentTo relationships to TargetPerson. So we need to find TargetPerson(s) with phoneNumberValue = $phoneNumber. Then find messages where that person is sender or receiver. Return messages? Likely return messageBody, timestamp, maybe participants. Use parameters. Query: MATCH (ph:PhoneNumber {phoneNumberValue: $phoneNumber})<-[:hasPhoneNumber]-(t:TargetPerson)-[:sentBy|sentTo]->(m:WhatsAppMessage) RETURN m.messageBody, m.messageTimestamp, m.localName, m.uri. But need to match both sentBy and sentTo. Could do two matches: (t)-[:sentBy]->(m) or (t)-[:sentTo]->(m). Use OPTIONAL? Use UNION? Simpler: MATCH (ph:PhoneNumber {phoneNumberValue: $phoneNumber})<-[:hasPhoneNumber]-(t:TargetPerson)-[:sentBy|sentTo]->(m:WhatsAppMessage) RETURN m. That should return messages where t is either sender or receiver. Might need to specify relationship type in pattern: (t)-[:sentBy|sentTo]->(m). In Cypher, you can use a list of relationship types: (t)-[:sentBy|sentTo]->(m). Yes.
+
+Return m.messageBody, m.messageTimestamp, m.localName, m.uri. Use distinct? Probably fine.
+
+Parameters: phoneNumber: "telefone 21 98765-4321, STRING". Provide description. Explanation: fetch messages where person with that phone number sent or received. Notes: none.
+
+Return JSON.assistantfinal{
+  "cypher": "MATCH (ph:PhoneNumber {phoneNumberValue: $phoneNumber})<-[:hasPhoneNumber]-(t:TargetPerson)-[:sentBy|sentTo]->(m:WhatsAppMessage) RETURN m.messageBody AS body, m.messageTimestamp AS timestamp, m.localName AS localName, m.uri AS uri",
+  "parameters": {
+    "phoneNumber": "telefone 21 98765-4321, STRING"
+  },
+  "explanation": "A query que localiza o número de telefone, associa-o ao TargetPerson, e retorna todas as mensagens do WhatsApp em que esse TargetPerson é remetente ou destinatário.",
+  "notes": ""
+}
+
+Cypher extraído:
+{
+  "cypher": "MATCH (ph:PhoneNumber {phoneNumberValue: $phoneNumber})<-[:hasPhoneNumber]-(t:TargetPerson)-[:sentBy|sentTo]->(m:WhatsAppMessage) RETURN m.messageBody AS body, m.messageTimestamp AS timestamp, m.localName AS localName, m.uri AS uri",
+  "parameters": {
+    "phoneNumber": "telefone 21 98765-4321, STRING"
+  },
+  "explanation": "A query que localiza o número de telefone, associa-o ao TargetPerson, e retorna todas as mensagens do WhatsApp em que esse TargetPerson é remetente ou destinatário.",
+  "notes": ""
+}
+
+  ❌ Fragmento esperado não encontrado: 'WhatsAppChat'
+  ❌ Fragmento esperado não encontrado: '21987654321'
+  ❌ FALHOU
+
+================================================================================
+Teste 6: Itens de evidência de um caso
+Pergunta: Buscar item de evidência do caso 5678
+
+Resposta bruta do modelo:
+analysisWe need to respond with a Cypher query that retrieves evidence items for case 5678. The question: "Buscar item de evidência do caso 5678". Means "search evidence item of case 5678". So we need to match Case with caseNumber "5678" and then get evidence items. The evidence items can be either DigitalEvidence or EvidenceItem. The question says "item de evidência" singular, but we can return all evidence items. We need to use parameters: caseNumber.
+
+We need to produce a JSON with fields: cypher, parameters, explanation, notes.
+
+Parameters: caseNumber: "5678" as string. Provide description.
+
+We must use parameter $caseNumber.
+
+Cypher: MATCH (c:Case {caseNumber: $caseNumber})-[:hasEvidence]->(e) RETURN e
+
+But we might want to filter to EvidenceItem nodes only? The question "item de evidência" might refer to EvidenceItem, not DigitalEvidence. But we can return both. The schema has two types: EvidenceItem and DigitalEvidence. The relationship is c:Case)-[:hasEvidence]->(e:EvidenceItem OR d:DigitalEvidence). So we can just return all nodes e. The query is simple.
+
+But we might want to return properties. The question just says "Buscar item de evidência". So we can return e. Could also return e.uri, etc. But the query can just return e.
+
+Thus:
+
+{
+  "cypher": "MATCH (c:Case {caseNumber: $caseNumber})-[:hasEvidence]->(e) RETURN e",
+  "parameters": {"caseNumber": "identificador do caso, STRING"},
+  "explanation": "Busca todos os itens de evidência associados ao caso cujo caseNumber é fornecido.",
+  "notes": ""
+}
+
+But maybe we need to mention that we are returning both DigitalEvidence and EvidenceItem. That's fine.
+
+We must not include comments. Use JSON.
+
+Thus final answer.assistantfinal{"cypher":"MATCH (c:Case {caseNumber: $caseNumber})-[:hasEvidence]->(e) RETURN e","parameters":{"caseNumber":"identificador do caso, STRING"},"explanation":"Busca todos os itens de evidência associados ao caso cujo caseNumber é fornecido, retornando tanto EvidenceItem quanto DigitalEvidence.","notes":""}
+
+Cypher extraído:
+{"cypher":"MATCH (c:Case {caseNumber: $caseNumber})-[:hasEvidence]->(e) RETURN e","parameters":{"caseNumber":"identificador do caso, STRING"},"explanation":"Busca todos os itens de evidência associados ao caso cujo caseNumber é fornecido, retornando tanto EvidenceItem quanto DigitalEvidence.","notes":""}
+
+  ❌ Fragmento esperado não encontrado: '5678'
+  ❌ FALHOU
+
+================================================================================
+RESULTADO FINAL: 1/6 testes passaram
+✅ Passou: 1 | ❌ Falhou: 5
+================================================================================

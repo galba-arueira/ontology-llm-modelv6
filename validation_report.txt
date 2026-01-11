@@ -1,0 +1,75 @@
+
+================================================================================
+VALIDADOR ESTATÍSTICO DE ONTOLOGIAS OIC-v6
+================================================================================
+
+================================================================================
+VALIDANDO: ontologia.ttl
+================================================================================
+
+[1/3] Validação de Sintaxe Turtle...
+✅ Sintaxe Turtle válida
+   📊 Triplas: 359
+   📦 Classes: 52
+   🔗 Object Properties: 27
+   📝 Datatype Properties: 15
+   ⛓️  Property Chains: 2
+   🔄 Equivalent Classes: 4
+
+[2/3] Validação de Namespaces...
+✅ Todos os namespaces definidos
+
+[3/3] Validação de Consistência OWL...
+✅ Ontologia OWL consistente (sem contradições lógicas)
+   🧠 Inferências geradas: 2387 triplas
+
+================================================================================
+VALIDANDO: oic_swrl_rules.ttl
+================================================================================
+
+[1/3] Validação de Sintaxe Turtle...
+✅ Sintaxe Turtle válida
+   📊 Triplas: 102
+
+[2/3] Validação de Namespaces...
+✅ Todos os namespaces definidos
+
+[3/3] Validação de Consistência OWL...
+✅ Ontologia OWL consistente (sem contradições lógicas)
+   🧠 Inferências geradas: 179 triplas
+
+================================================================================
+VALIDANDO: oic_shacl_shapes.ttl
+================================================================================
+
+[1/3] Validação de Sintaxe Turtle...
+✅ Sintaxe Turtle válida
+   📊 Triplas: 126
+
+[2/3] Validação de Namespaces...
+✅ Todos os namespaces definidos
+
+[3/3] Validação de Consistência OWL...
+✅ Ontologia OWL consistente (sem contradições lógicas)
+   🧠 Inferências geradas: 233 triplas
+
+================================================================================
+RELATÓRIO FINAL DE VALIDAÇÃO
+================================================================================
+
+✅ Arquivos válidos: 3/3
+
+ontologia.ttl: ✅ VÁLIDO
+
+oic_swrl_rules.ttl: ✅ VÁLIDO
+
+oic_shacl_shapes.ttl: ✅ VÁLIDO
+
+================================================================================
+ESTATÍSTICAS AGREGADAS
+================================================================================
+📊 Total de Triplas: 587
+📦 Total de Classes: 52
+🔗 Total de Object Properties: 27
+📝 Total de Datatype Properties: 15
+🧠 Total de Inferências: 2799

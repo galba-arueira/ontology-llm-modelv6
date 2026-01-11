@@ -1,0 +1,455 @@
+@prefix : <http://www.lrge.systems/ontologies/oic#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix uco-obs: <https://ontology.unifiedcyberontology.org/uco/observable/> .
+@prefix uco-action: <https://ontology.unifiedcyberontology.org/uco/action/> .
+@base <http://www.lrge.systems/ontologies/oic> .
+
+<http://www.lrge.systems/ontologies/oic> rdf:type owl:Ontology ;
+    rdfs:comment "OIC-v6-BETA: Military Grade Forensic Ontology. Full Scope: Intelligence, Judicial, Forensic Science, Cybercrime. Includes SWRL rules and Property Chains."@en ;
+    rdfs:label "Open Investigation Core Ontology v6"@en, "Ontologia para Investigação Criminal v6"@pt ;
+    owl:versionInfo "6.0.0-BETA" ;
+    owl:versionIRI <http://www.lrge.systems/ontologies/oic/6.0.0> ;
+    owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.3.0>,
+                <https://ontology.unifiedcyberontology.org/uco/observable/1.3.0>,
+                <https://ontology.unifiedcyberontology.org/uco/action/1.3.0> .
+
+#################################################################
+#    0. AXIOMAS DE PROTEÇÃO (HARDENING)
+#################################################################
+
+# Firewall Lógico: Impede que uma entidade seja confundida com outra de natureza diferente.
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Agente
+                :Evento
+                :ItemDeInteresse
+                :Local
+                :Papel
+                :ProcedimentoLegal )
+] .
+
+# Firewall de Natureza Humana vs Organizacional
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :PessoaFisica :Organizacao )
+] .
+
+#################################################################
+#    1. PROPRIEDADES DE SUPORTE (METADADOS E TEMPO)
+#################################################################
+
+# Definindo a União de classes que podem receber classificação de inteligência
+:EntidadeClassificavel rdf:type owl:Class ;
+    owl:unionOf ( :Agente :Evento :ItemDeInteresse :Papel :Local :ProcedimentoLegal ) .
+
+:sourceReliability rdf:type owl:DatatypeProperty ;
+    rdfs:domain :EntidadeClassificavel ; # Hardening: Restringe o domínio
+    rdfs:range xsd:string ;
+    rdfs:comment "Dimensão 1: Confiabilidade da Fonte (Admiralty Code A-F). Validado via App Layer para performance."@pt .
+
+:dataCredibility rdf:type owl:DatatypeProperty ;
+    rdfs:domain :EntidadeClassificavel ; # Hardening: Restringe o domínio
+    rdfs:range xsd:integer ;
+    rdfs:comment "Dimensão 2: Credibilidade do Fato (1-6)."@pt .
+
+# Bitemporalidade
+:validTimeStart rdf:type owl:DatatypeProperty ;
+    rdfs:domain :EntidadeClassificavel ;
+    rdfs:range xsd:dateTime .
+
+:validTimeEnd rdf:type owl:DatatypeProperty ;
+    rdfs:domain :EntidadeClassificavel ;
+    rdfs:range xsd:dateTime .
+
+:systemTransactionTime rdf:type owl:DatatypeProperty ;
+    rdfs:domain :EntidadeClassificavel ;
+    rdfs:range xsd:dateTime .
+
+#################################################################
+#    2. PROPRIEDADES DE OBJETO (RELACIONAMENTOS)
+#################################################################
+
+# --- Core Híbrido com Navegação Bidirecional ---
+
+:has_role rdf:type owl:ObjectProperty ;
+    rdfs:domain :Agente ;
+    rdfs:range :Papel ;
+    owl:inverseOf :is_role_of ; # Hardening: Navegação reversa
+    rdfs:comment "Agente -> Papel."@en .
+
+:is_role_of rdf:type owl:ObjectProperty ;
+    rdfs:domain :Papel ;
+    rdfs:range :Agente ;
+    rdfs:comment "Papel -> Agente (Permite encontrar o dono do papel rapidamente)."@en .
+
+:participouDe rdf:type owl:ObjectProperty ;
+    rdfs:domain :Papel ;
+    rdfs:range :Evento ;
+    owl:inverseOf :teveParticipacaoDe .
+
+:teveParticipacaoDe rdf:type owl:ObjectProperty ;
+    rdfs:domain :Evento ;
+    rdfs:range :Papel .
+
+:controlaAtivo rdf:type owl:ObjectProperty ;
+    rdfs:domain :Agente ;
+    rdfs:range :ItemDeInteresse ;
+    owl:inverseOf :propriedadeDe ;
+    rdf:type owl:TransitiveProperty .
+
+:afiliadoA rdf:type owl:ObjectProperty ;
+    rdfs:domain :Agente ;
+    rdfs:range :Organizacao ;
+    rdfs:comment "MembroDe. Liga Pessoa a Facção."@pt .
+
+:propriedadeDe rdf:type owl:ObjectProperty ;
+    rdfs:domain :ItemDeInteresse ;
+    rdfs:range :Agente .
+
+:conectadoA rdf:type owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:domain :ItemDeInteresse ;
+    rdfs:range :ItemDeInteresse .
+
+# --- Inferencia e Property Chains (OIC-v6) ---
+
+:contemEvento rdf:type owl:ObjectProperty ;
+    rdfs:domain :ProcedimentoLegal ;
+    rdfs:range :Evento ;
+    owl:inverseOf :pertenceAoProcedimento ;
+    rdfs:comment "Liga Procedimento Legal aos Eventos que o compõem."@pt .
+
+:pertenceAoProcedimento rdf:type owl:ObjectProperty ;
+    rdfs:domain :Evento ;
+    rdfs:range :ProcedimentoLegal .
+
+:envolveAlvo rdf:type owl:ObjectProperty ;
+    rdfs:label "Envolve Alvo"@pt ;
+    owl:propertyChainAxiom ( :contemEvento :teveParticipacaoDe :is_role_of ) ;
+    rdfs:comment "Inferência 3-hop: Procedimento -> Evento -> Papel -> Agente."@pt .
+
+:fluxoFinanceiroIndireto rdf:type owl:ObjectProperty ;
+    owl:propertyChainAxiom ( :transferiuPara :transferiuPara ) ;
+    rdfs:comment "Inferência 2-hop: A -> B -> C."@pt .
+
+:mesmaEntidadeQue rdf:type owl:ObjectProperty , owl:SymmetricProperty , owl:TransitiveProperty ;
+    rdfs:domain :Agente ;
+    rdfs:range :Agente ;
+    owl:equivalentProperty owl:sameAs ;
+    rdfs:comment "Resolução de Entidades: Afirma que dois Agentes/Identidades são a mesma pessoa real."@pt .
+
+:localizadoEm rdf:type owl:ObjectProperty ;
+    rdfs:domain :ItemDeInteresse ;
+    rdfs:range :Local .
+
+#################################################################
+#    3. CLASSES (Estrutura Principal)
+#################################################################
+
+# --- Agentes ---
+:Agente rdf:type owl:Class ;
+    rdfs:subClassOf uco-core:Identity ;
+    rdfs:label "Agente"@pt, "Agent"@en ;
+    rdfs:comment "Entidade capaz de atuar: Pessoa Física ou Organização."@pt .
+
+:PessoaFisica rdf:type owl:Class ;
+    rdfs:subClassOf :Agente ;
+    rdfs:label "Pessoa Física"@pt, "Natural Person"@en ;
+    rdfs:comment "Indivíduo humano."@pt .
+
+:Organizacao rdf:type owl:Class ;
+    rdfs:subClassOf :Agente ;
+    rdfs:label "Organização"@pt, "Organization"@en ;
+    rdfs:comment "Entidade juridica: Empresa, ONG, Facção."@pt .
+
+:FaccaoCriminosa rdf:type owl:Class ;
+    rdfs:subClassOf :Organizacao .
+
+:EmpresaDeFachada rdf:type owl:Class ;
+    rdfs:subClassOf :Organizacao .
+
+# --- Papéis (Roles) ---
+:Papel rdf:type owl:Class ;
+    rdfs:subClassOf uco-core:Role .
+
+# --- Mapeamento de Interoperabilidade (OIC-v6) ---
+# Unificação de vocabulários estaduais (SP, RJ, PF, MP)
+
+:PapelInvestigativo rdf:type owl:Class ;
+    rdfs:subClassOf :Papel ;
+    rdfs:label "Papel Investigativo"@pt ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf ( :Suspeito :Indiciado :AutorDoFato :Investigado )
+    ] .
+
+:Suspeito rdf:type owl:Class ;
+    rdfs:subClassOf :PapelInvestigativo ;
+    rdfs:label "Suspeito"@pt, "Indiciado"@pt, "Autor do Fato"@pt .
+
+:AutorDoFato owl:equivalentClass :Suspeito .
+:Indiciado owl:equivalentClass :Suspeito .
+:Investigado owl:equivalentClass :Suspeito .
+
+:Vitima rdf:type owl:Class ;
+    rdfs:subClassOf :PapelInvestigativo .
+:Testemunha rdf:type owl:Class ;
+    rdfs:subClassOf :PapelInvestigativo .
+
+:Laranja rdf:type owl:Class ;
+    rdfs:subClassOf :Suspeito .
+:OperadorFinanceiro rdf:type owl:Class ;
+    rdfs:subClassOf :Suspeito .
+:LiderDeOrganizacao rdf:type owl:Class ;
+    rdfs:subClassOf :Suspeito .
+
+# --- Identidade Digital e Física ---
+
+:Identidade rdf:type owl:Class ;
+    rdfs:subClassOf uco-core:Identity ;
+    rdfs:comment "Faceta identificadora: CPF, Vulgo, User."@pt .
+
+:IdentidadePrincipal rdfs:subClassOf :Identidade .
+:Vulgo rdfs:subClassOf :Identidade ;
+    rdfs:label "Apelido"@pt, "Vulgo"@pt .
+
+:confidenciaDesambiguacao rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Agente ;
+    rdfs:range xsd:float ;
+    rdfs:comment "Score 0.0-1.0 de certeza."@pt .
+
+# --- Objetos ---
+:ItemDeInteresse rdf:type owl:Class ;
+    rdfs:subClassOf uco-obs:ObservableObject .
+
+:AtivoFinanceiro rdf:type owl:Class ;
+    rdfs:subClassOf :ItemDeInteresse .
+:ContaBancaria rdf:type owl:Class ;
+    rdfs:subClassOf :AtivoFinanceiro .
+:CarteiraCripto rdf:type owl:Class ;
+    rdfs:subClassOf :AtivoFinanceiro .
+
+:transferiuPara rdf:type owl:ObjectProperty ;
+    rdfs:domain :AtivoFinanceiro ;
+    rdfs:range :AtivoFinanceiro ;
+    owl:inverseOf :recebeuTransferenciaDe ;
+    rdfs:label "Transferiu Para"@pt ;
+    rdfs:comment "Fluxo financeiro direto (Origem -> Destino)."@pt .
+
+:recebeuTransferenciaDe rdf:type owl:ObjectProperty ;
+    rdfs:domain :AtivoFinanceiro ;
+    rdfs:range :AtivoFinanceiro ;
+    rdfs:label "Recebeu Transferência De"@pt ;
+    rdfs:comment "Fluxo financeiro inverso (Destino <- Origem)."@pt .
+
+:Dispositivo rdf:type owl:Class ;
+    rdfs:subClassOf :ItemDeInteresse .
+:Celular rdf:type owl:Class ;
+    rdfs:subClassOf :Dispositivo .
+:Servidor rdf:type owl:Class ;
+    rdfs:subClassOf :Dispositivo .
+
+:identificadoPor rdf:type owl:ObjectProperty ;
+    rdfs:domain :Dispositivo ;
+    rdfs:range :IdentificadorDeRede ;
+    rdfs:comment "Liga o Device Físico (Hardware) ao ID Lógico (Chip/IP)."@pt .
+
+:IdentificadorDeRede rdf:type owl:Class ;
+    rdfs:subClassOf :ItemDeInteresse .
+
+:Arma rdf:type owl:Class ;
+    rdfs:subClassOf :ItemDeInteresse .
+:Entorpecente rdf:type owl:Class ;
+    rdfs:subClassOf :ItemDeInteresse .
+
+# --- Eventos ---
+# --- Crimes e Modus Operandi (OIC-v6) ---
+:Evento rdf:type owl:Class ;
+    rdfs:subClassOf uco-action:Action .
+
+:Crime rdf:type owl:Class ;
+    rdfs:subClassOf :Evento .
+
+:AtaqueCibernetico rdf:type owl:Class ;
+    rdfs:subClassOf :Crime ;
+    rdfs:label "Ataque Cibernético"@pt, "Cyber Attack"@en ;
+    rdfs:comment "Ataque técnico a sistemas computacionais. Classe técnica desacoplada da tipificação jurídica."@pt .
+
+:Ransomware rdfs:subClassOf :AtaqueCibernetico ;
+    rdfs:label "Ransomware"@pt, "Sequestro de Dados"@pt .
+
+:PhishingBancario rdfs:subClassOf :AtaqueCibernetico .
+:DDoS rdfs:subClassOf :AtaqueCibernetico .
+:InvasaoDispositivo rdfs:subClassOf :AtaqueCibernetico .
+
+:usaCriptografia rdf:type owl:DatatypeProperty ;
+    rdfs:domain :AtaqueCibernetico ;
+    rdfs:range xsd:boolean .
+
+:exigePagamentoEmCripto rdf:type owl:DatatypeProperty ;
+    rdfs:domain :AtaqueCibernetico ;
+    rdfs:range xsd:boolean .
+
+:vetorDeInfeccao rdf:type owl:DatatypeProperty ;
+    rdfs:domain :AtaqueCibernetico ;
+    rdfs:range xsd:string .
+
+:familiamalware rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Ransomware ;
+    rdfs:range xsd:string .
+
+:tipificacaoLegal rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Crime ;
+    rdfs:range xsd:string .
+
+:TransacaoFinanceira rdf:type owl:Class ;
+    rdfs:subClassOf :Evento .
+:Comunicacao rdf:type owl:Class ;
+    rdfs:subClassOf :Evento .
+:Deslocamento rdf:type owl:Class ;
+    rdfs:subClassOf :Evento .
+
+# --- Espacial ---
+:Local rdf:type owl:Class .
+:EnderecoFisico rdf:type owl:Class ;
+    rdfs:subClassOf :Local .
+:CoordenadaGPS rdf:type owl:Class ;
+    rdfs:subClassOf :Local .
+:TorreERB rdf:type owl:Class ;
+    rdfs:subClassOf :Local .
+
+#################################################################
+#    9. MÓDULO JURÍDICO (A Resposta do Estado) - OIC-v5
+#################################################################
+
+:DocumentoLegal rdf:type owl:Class ;
+    rdfs:subClassOf :ItemDeInteresse ;
+    rdfs:comment "Documentos com força jurídica. Mandados, Sentenças, Inquéritos."@pt .
+
+:Mandado rdf:type owl:Class ;
+    rdfs:subClassOf :DocumentoLegal .
+
+:MandadoDePrisao rdf:type owl:Class ;
+    rdfs:subClassOf :Mandado .
+
+:MandadoDeBusca rdf:type owl:Class ;
+    rdfs:subClassOf :Mandado .
+
+:InqueritoPolicial rdf:type owl:Class ;
+    rdfs:subClassOf :ProcedimentoLegal ;
+    rdfs:comment "O container da investigação oficial. Possui autos, prazos e equipe."@pt .
+
+:ProcessoJudicial rdf:type owl:Class ;
+    rdfs:subClassOf :ProcedimentoLegal .
+
+# Nova Classe Top-Level (Correção do Erro de Categoria)
+:ProcedimentoLegal rdf:type owl:Class ;
+    rdfs:comment "Container abstrato de atos jurídicos. Inquéritos, Processos."@pt .
+
+# Propriedades Jurídicas
+:contemDocumento rdf:type owl:ObjectProperty ;
+    rdfs:domain :ProcedimentoLegal ;
+    rdfs:range :DocumentoLegal ;
+    rdfs:comment "Os autos do processo."@pt .
+
+:expedidoPor rdf:type owl:ObjectProperty ;
+    rdfs:domain :DocumentoLegal ;
+    rdfs:range :Agente ;
+    rdfs:comment "Juiz ou Vara que expediu."@pt .
+
+:alvoDoMandado rdf:type owl:ObjectProperty ;
+    rdfs:domain :Mandado ;
+    rdfs:range :Agente ;
+    rdfs:comment "Contra quem é o mandado."@pt .
+
+:statusJuridico rdf:type owl:DatatypeProperty ;
+    rdfs:domain :DocumentoLegal ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Ex: 'Ativo', 'Cumprido', 'Expirado'."@pt .
+
+#################################################################
+#    10. MÓDULO FORENSE (CSI & Custódia) - OIC-v5
+#################################################################
+
+:Vestigio rdf:type owl:Class ;
+    rdfs:subClassOf :ItemDeInteresse ;
+    rdfs:comment "Material bruto coletado na cena de crime."@pt .
+
+:ArtefatoDigital rdf:type owl:Class ;
+    rdfs:subClassOf :Vestigio, uco-obs:File ;
+    rdfs:label "Evidência Digital"@pt .
+
+:HashArtefato rdf:type owl:Class ;
+    rdfs:subClassOf uco-obs:Hash .
+
+:hashMD5 rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ArtefatoDigital ;
+    rdfs:range xsd:string .
+
+:hashSHA256 rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ArtefatoDigital ;
+    rdfs:range xsd:string .
+
+:coletadoEm rdf:type owl:ObjectProperty ;
+    rdfs:domain :Vestigio ;
+    rdfs:range :Local ;
+    rdfs:comment "Local de Coleta (Preserva a Cadeia de Custódia)."@pt .
+
+:VestigioBiologico rdf:type owl:Class ;
+    rdfs:subClassOf :Vestigio ;
+    rdfs:comment "Sangue, Semen, Cabelo, DNA."@pt .
+
+:LaudoPericial rdf:type owl:Class ;
+    rdfs:subClassOf :DocumentoLegal ;
+    rdfs:comment "Documento que transforma Vestígio em Prova."@pt .
+
+# Cadeia de Custódia (Rastreabilidade)
+:TransferenciaDeCustodia rdf:type owl:Class ;
+    rdfs:subClassOf :Evento ;
+    rdfs:comment "Evento de passar o vestígio de uma mão para outra."@pt .
+
+:custodiaEntreguePor rdf:type owl:ObjectProperty ;
+    rdfs:domain :TransferenciaDeCustodia ;
+    rdfs:range :Agente .
+
+:custodiaRecebidaPor rdf:type owl:ObjectProperty ;
+    rdfs:domain :TransferenciaDeCustodia ;
+    rdfs:range :Agente .
+
+:timestampCustodia rdf:type owl:DatatypeProperty ;
+    rdfs:domain :TransferenciaDeCustodia ;
+    rdfs:range xsd:dateTime .
+
+:objetoCustodiado rdf:type owl:ObjectProperty ;
+    rdfs:domain :TransferenciaDeCustodia ;
+    rdfs:range :ItemDeInteresse .
+
+#################################################################
+#    11. MÓDULO OPERACIONAL (Patrulha / Tático) - OIC-v5
+#################################################################
+
+:OcorrenciaPolicial rdf:type owl:Class ;
+    rdfs:subClassOf :Evento ;
+    rdfs:comment "O despacho do 190. O evento gerador da ação."@pt .
+
+:RecursoTatico rdf:type owl:Class ;
+    rdfs:subClassOf :ItemDeInteresse ;
+    rdfs:comment "Viaturas, Helicópteros, Cavalaria."@pt .
+
+:Viatura rdf:type owl:Class ;
+    rdfs:subClassOf :RecursoTatico .
+
+:atendidoPor rdf:type owl:ObjectProperty ;
+    rdfs:domain :OcorrenciaPolicial ;
+    rdfs:range :RecursoTatico .
+
+:gerouProcedimento rdf:type owl:ObjectProperty ;
+    rdfs:domain :OcorrenciaPolicial ;
+    rdfs:range :ProcedimentoLegal ;
+    rdfs:comment "Ocorrência que deu origem ao IP."@pt .
+
+:rotaDePatrulha rdf:type owl:ObjectProperty ;
+    rdfs:domain :RecursoTatico ;
+    rdfs:range :Local .

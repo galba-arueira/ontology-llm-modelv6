@@ -1,0 +1,133 @@
+# OIC-v6 SHACL Shapes for Data Validation
+
+@prefix : <http://www.lrge.systems/ontologies/oic#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+#    SHACL SHAPES (Data Validation Constraints)
+#################################################################
+
+# SHAPE 1: Agente (Person/Organization) must have at least one identifier
+:AgenteShape a sh:NodeShape ;
+    sh:targetClass :Agente ;
+    sh:property [
+        sh:path :cpf ;
+        sh:or (
+            [ sh:datatype xsd:string ; sh:minLength 11 ; sh:maxLength 11 ]
+            [ sh:hasValue "ESTRANGEIRO" ]
+        ) ;
+        sh:message "CPF deve ter exatamente 11 dígitos ou ser 'ESTRANGEIRO'"@pt
+    ] ;
+    sh:property [
+        sh:path :telefone ;
+        sh:minCount 0 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^\\d{10,11}$" ;
+        sh:message "Telefone deve ter 10 ou 11 dígitos (apenas números)"@pt
+    ] .
+
+# SHAPE 2: Crime must have legal classification OR technical classification
+:CrimeShape a sh:NodeShape ;
+    sh:targetClass :Crime ;
+    sh:or (
+        [ sh:property [ sh:path :tipificacaoLegal ; sh:minCount 1 ] ]
+        [ sh:class :AtaqueCibernetico ]
+    ) ;
+    sh:message "Crime deve ter tipificação legal OU ser um AtaqueCibernetico"@pt .
+
+# SHAPE 3: Ransomware must have malware family
+:RansomwareShape a sh:NodeShape ;
+    sh:targetClass :Ransomware ;
+    sh:property [
+        sh:path :familiamalware ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 3 ;
+        sh:message "Ransomware DEVE especificar a família (ex: 'LockBit', 'REvil')"@pt
+    ] ;
+    sh:property [
+        sh:path :vetorDeInfeccao ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Ransomware DEVE especificar o vetor de infecção"@pt
+    ] .
+
+# SHAPE 4: ArtefatoDigital must have at least one hash
+:ArtefatoDigitalShape a sh:NodeShape ;
+    sh:targetClass :ArtefatoDigital ;
+    sh:or (
+        [ sh:property [ sh:path :hashMD5 ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path :hashSHA256 ; sh:minCount 1 ] ]
+    ) ;
+    sh:message "ArtefatoDigital DEVE ter pelo menos um hash (MD5 ou SHA256)"@pt ;
+    sh:property [
+        sh:path :hashSHA256 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[a-fA-F0-9]{64}$" ;
+        sh:message "SHA256 deve ter exatamente 64 caracteres hexadecimais"@pt
+    ] ;
+    sh:property [
+        sh:path :hashMD5 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[a-fA-F0-9]{32}$" ;
+        sh:message "MD5 deve ter exatamente 32 caracteres hexadecimais"@pt
+    ] .
+
+# SHAPE 5: TransferenciaDeCustodia must have complete chain-of-custody metadata
+:TransferenciaDeCustodiaShape a sh:NodeShape ;
+    sh:targetClass :TransferenciaDeCustodia ;
+    sh:property [
+        sh:path :custodiaEntreguePor ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class :Agente ;
+        sh:message "Transferência DEVE especificar quem entregou"@pt
+    ] ;
+    sh:property [
+        sh:path :custodiaRecebidaPor ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class :Agente ;
+        sh:message "Transferência DEVE especificar quem recebeu"@pt
+    ] ;
+    sh:property [
+        sh:path :timestampCustodia ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:message "Transferência DEVE ter timestamp ISO-8601"@pt
+    ] ;
+    sh:property [
+        sh:path :objetoCustodiado ;
+        sh:minCount 1 ;
+        sh:class :ItemDeInteresse ;
+        sh:message "Transferência DEVE especificar o objeto custodiado"@pt
+    ] .
+
+# SHAPE 6: Confidence Score must be between 0.0 and 1.0
+:ConfidenciaDesambiguacaoShape a sh:NodeShape ;
+    sh:targetSubjectsOf :confidenciaDesambiguacao ;
+    sh:property [
+        sh:path :confidenciaDesambiguacao ;
+        sh:datatype xsd:float ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "Confiança de desambiguação deve estar entre 0.0 e 1.0"@pt
+    ] .
+
+# SHAPE 7: Admiralty Code Validation
+:AdmiraltyCodeShape a sh:NodeShape ;
+    sh:targetSubjectsOf :sourceReliability ;
+    sh:property [
+        sh:path :sourceReliability ;
+        sh:in ( "A" "B" "C" "D" "E" "F" ) ;
+        sh:message "sourceReliability deve ser A, B, C, D, E ou F (Admiralty Code)"@pt
+    ] ;
+    sh:property [
+        sh:path :dataCredibility ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 6 ;
+        sh:message "dataCredibility deve estar entre 1 e 6 (Admiralty Code)"@pt
+    ] .

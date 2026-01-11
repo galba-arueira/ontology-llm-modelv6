@@ -1,0 +1,1169 @@
+================================================================================
+LOG COMPLETO - Suite 224 Testes Neo4j Agent v6.0
+================================================================================
+
+Data: 2025-12-23 01:47:34
+Total de testes: 224
+Sucessos: 191
+Falhas: 33
+Taxa de sucesso: 85.3%
+Tempo total: 1706.3s
+Tempo médio: 7.62s/teste
+
+--------------------------------------------------------------------------------
+RESULTADOS POR GRUPO
+--------------------------------------------------------------------------------
+ACUSACOES           : 2/2 (100%)
+ACUSACOES_TEL       : 0/9 (0%)
+CASOS               : 3/3 (100%)
+CASOS_VAR           : 5/5 (100%)
+COMPLEXOS           : 5/5 (100%)
+DISPOSITIVOS        : 2/2 (100%)
+DISPOSITIVOS_VAR    : 5/5 (100%)
+EDGE_CASES          : 4/4 (100%)
+MENSAGENS_CPF       : 0/9 (0%)
+MULTIHOP            : 0/9 (0%)
+ORGANIZACOES        : 2/2 (100%)
+PESSOAS             : 6/7 (86%)
+PESSOAS_VAR         : 5/5 (100%)
+PREENCHIMENTO       : 59/59 (100%)
+TELEFONES           : 4/4 (100%)
+TELEFONES_VAR       : 0/5 (0%)
+VEICULOS            : 4/4 (100%)
+VEICULOS_VAR        : 5/5 (100%)
+VOLUME_CASOS        : 39/39 (100%)
+VOLUME_CPF          : 39/39 (100%)
+WHATSAPP            : 2/2 (100%)
+
+================================================================================
+DETALHES DOS TESTES
+================================================================================
+
+Teste #001 [PESSOAS]: ✅ SUCESSO
+Query: Buscar pessoa com CPF 123.456.789-00
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 13.33s
+
+Teste #002 [PESSOAS]: ✅ SUCESSO
+Query: Quem é o dono do CPF 12345678900?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.12s
+
+Teste #003 [PESSOAS]: ✅ SUCESSO
+Query: Localizar o alvo Carlos Eduardo Silva
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 6.02s
+
+Teste #004 [PESSOAS]: ✅ SUCESSO
+Query: Buscar investigado chamado 'Rogério'
+Detalhes: Tool: ✅ | Keywords: 2/3
+Tempo: 6.34s
+
+Teste #005 [PESSOAS]: ✅ SUCESSO
+Query: Me dê os detalhes do indivíduo 987.654.321-11
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.59s
+
+Teste #006 [PESSOAS]: ✅ SUCESSO
+Query: Puxar a ficha do cpf 11122233344
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 6.62s
+
+Teste #007 [PESSOAS]: ❌ FALHA
+Query: Verificar se o CPF 000.111.222-33 existe
+Detalhes: Tool: ❌ | Keywords: 1/3
+Tempo: 5.53s
+
+Teste #008 [TELEFONES]: ✅ SUCESSO
+Query: Telefone (11) 98888-7777
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 5.37s
+
+Teste #009 [TELEFONES]: ✅ SUCESSO
+Query: Localizar fixo (21) 2233-4455
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.44s
+
+Teste #010 [TELEFONES]: ✅ SUCESSO
+Query: Quem usa o celular (31) 97777-6666?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.78s
+
+Teste #011 [TELEFONES]: ✅ SUCESSO
+Query: Listar números vinculados ao CPF 123.123.123-12
+Detalhes: Tool: ✅ | Keywords: 4/4
+Tempo: 7.59s
+
+Teste #012 [CASOS]: ✅ SUCESSO
+Query: Buscar caso 155
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 6.69s
+
+Teste #013 [CASOS]: ✅ SUCESSO
+Query: Encontrar inquérito 2023.001.12345
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.48s
+
+Teste #014 [CASOS]: ✅ SUCESSO
+Query: Detalhes do procedimento 5555
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.40s
+
+Teste #015 [VEICULOS]: ✅ SUCESSO
+Query: Carro placa ABC-1234
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.12s
+
+Teste #016 [VEICULOS]: ✅ SUCESSO
+Query: Veículo placa BRA2E19
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.34s
+
+Teste #017 [VEICULOS]: ✅ SUCESSO
+Query: Proprietário do carro placa XYZ-9988
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.24s
+
+Teste #018 [VEICULOS]: ✅ SUCESSO
+Query: Quais carros o CPF 111.111.111-11 possui?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.66s
+
+Teste #019 [DISPOSITIVOS]: ✅ SUCESSO
+Query: Rastrear IMEI 123456789012345
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.07s
+
+Teste #020 [DISPOSITIVOS]: ✅ SUCESSO
+Query: Aparelho 999888777666555
+Detalhes: Tool: ✅ | Keywords: 2/2
+Tempo: 7.62s
+
+Teste #021 [WHATSAPP]: ✅ SUCESSO
+Query: Buscar mensagens com o texto 'droga'
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.33s
+
+Teste #022 [WHATSAPP]: ✅ SUCESSO
+Query: Mensagens de zap sobre 'sequestro'
+Detalhes: Tool: ✅ | Keywords: 2/2
+Tempo: 8.12s
+
+Teste #023 [ORGANIZACOES]: ✅ SUCESSO
+Query: Integrantes do PCC
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.03s
+
+Teste #024 [ORGANIZACOES]: ✅ SUCESSO
+Query: Quem faz parte da Mafia
+Detalhes: Tool: ✅ | Keywords: 2/2
+Tempo: 7.78s
+
+Teste #025 [ACUSACOES]: ✅ SUCESSO
+Query: Quais as acusações contra o CPF 123.456.789-00?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.97s
+
+Teste #026 [ACUSACOES]: ✅ SUCESSO
+Query: Crimes do CPF 999.888.777-66
+Detalhes: Tool: ✅ | Keywords: 2/2
+Tempo: 7.71s
+
+Teste #027 [COMPLEXOS]: ✅ SUCESSO
+Query: CPF 1 2 3 4 5 6 7 8 9 0 0
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.96s
+
+Teste #028 [COMPLEXOS]: ✅ SUCESSO
+Query: Tel 21.9.9999.8888
+Detalhes: Tool: ✅ | Keywords: 2/2
+Tempo: 8.18s
+
+Teste #029 [COMPLEXOS]: ✅ SUCESSO
+Query: Gostaria de saber quem é dono da placa ABC-5555
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.01s
+
+Teste #030 [COMPLEXOS]: ✅ SUCESSO
+Query: Localizar o meliante de CPF 00011122233
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.84s
+
+Teste #031 [COMPLEXOS]: ✅ SUCESSO
+Query: Carros de quem usa o telefone 11999887766
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.66s
+
+Teste #032 [CASOS_VAR]: ✅ SUCESSO
+Query: Processo nº 100
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.00s
+
+Teste #033 [CASOS_VAR]: ✅ SUCESSO
+Query: Processo nº 200
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 6.82s
+
+Teste #034 [CASOS_VAR]: ✅ SUCESSO
+Query: Processo nº 300
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.16s
+
+Teste #035 [CASOS_VAR]: ✅ SUCESSO
+Query: Processo nº 400
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.00s
+
+Teste #036 [CASOS_VAR]: ✅ SUCESSO
+Query: Processo nº 500
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.23s
+
+Teste #037 [PESSOAS_VAR]: ✅ SUCESSO
+Query: Cidadão com CPF 22200022200
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.12s
+
+Teste #038 [PESSOAS_VAR]: ✅ SUCESSO
+Query: Cidadão com CPF 33300033300
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.81s
+
+Teste #039 [PESSOAS_VAR]: ✅ SUCESSO
+Query: Cidadão com CPF 44400044400
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.36s
+
+Teste #040 [PESSOAS_VAR]: ✅ SUCESSO
+Query: Cidadão com CPF 55500055500
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.43s
+
+Teste #041 [PESSOAS_VAR]: ✅ SUCESSO
+Query: Cidadão com CPF 66600066600
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.35s
+
+Teste #042 [VEICULOS_VAR]: ✅ SUCESSO
+Query: Automóvel placa ABC-1111
+Detalhes: Tool: ✅ | Keywords: 2/2
+Tempo: 8.97s
+
+Teste #043 [VEICULOS_VAR]: ✅ SUCESSO
+Query: Automóvel placa ABC-2222
+Detalhes: Tool: ✅ | Keywords: 2/2
+Tempo: 8.01s
+
+Teste #044 [VEICULOS_VAR]: ✅ SUCESSO
+Query: Automóvel placa ABC-3333
+Detalhes: Tool: ✅ | Keywords: 2/2
+Tempo: 7.79s
+
+Teste #045 [VEICULOS_VAR]: ✅ SUCESSO
+Query: Automóvel placa ABC-4444
+Detalhes: Tool: ✅ | Keywords: 2/2
+Tempo: 7.83s
+
+Teste #046 [VEICULOS_VAR]: ✅ SUCESSO
+Query: Automóvel placa ABC-5555
+Detalhes: Tool: ✅ | Keywords: 2/2
+Tempo: 7.91s
+
+Teste #047 [TELEFONES_VAR]: ❌ FALHA
+Query: Ligar para (11) 91111-1111
+Detalhes: Tool: ❌ | Keywords: 0/2
+Tempo: 5.05s
+
+Teste #048 [TELEFONES_VAR]: ❌ FALHA
+Query: Ligar para (11) 92222-2222
+Detalhes: Tool: ❌ | Keywords: 0/2
+Tempo: 2.67s
+
+Teste #049 [TELEFONES_VAR]: ❌ FALHA
+Query: Ligar para (11) 93333-3333
+Detalhes: Tool: ❌ | Keywords: 0/2
+Tempo: 2.77s
+
+Teste #050 [TELEFONES_VAR]: ❌ FALHA
+Query: Ligar para (11) 94444-4444
+Detalhes: Tool: ❌ | Keywords: 0/2
+Tempo: 2.38s
+
+Teste #051 [TELEFONES_VAR]: ❌ FALHA
+Query: Ligar para (11) 95555-5555
+Detalhes: Tool: ❌ | Keywords: 0/2
+Tempo: 2.72s
+
+Teste #052 [DISPOSITIVOS_VAR]: ✅ SUCESSO
+Query: Aparelho 111111111111111
+Detalhes: Tool: ✅ | Keywords: 2/2
+Tempo: 6.30s
+
+Teste #053 [DISPOSITIVOS_VAR]: ✅ SUCESSO
+Query: Aparelho 111111111111111
+Detalhes: Tool: ✅ | Keywords: 2/2
+Tempo: 9.81s
+
+Teste #054 [DISPOSITIVOS_VAR]: ✅ SUCESSO
+Query: Aparelho 111111111111111
+Detalhes: Tool: ✅ | Keywords: 2/2
+Tempo: 7.98s
+
+Teste #055 [DISPOSITIVOS_VAR]: ✅ SUCESSO
+Query: Aparelho 111111111111111
+Detalhes: Tool: ✅ | Keywords: 2/2
+Tempo: 8.18s
+
+Teste #056 [DISPOSITIVOS_VAR]: ✅ SUCESSO
+Query: Aparelho 111111111111111
+Detalhes: Tool: ✅ | Keywords: 2/2
+Tempo: 8.19s
+
+Teste #057 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000001?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.22s
+
+Teste #058 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000002?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.89s
+
+Teste #059 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000003?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.72s
+
+Teste #060 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000004?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.61s
+
+Teste #061 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000005?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.75s
+
+Teste #062 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000006?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.15s
+
+Teste #063 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000007?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.68s
+
+Teste #064 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000008?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.00s
+
+Teste #065 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000009?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.40s
+
+Teste #066 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000010?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.58s
+
+Teste #067 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000011?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.77s
+
+Teste #068 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000012?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.72s
+
+Teste #069 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000013?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.49s
+
+Teste #070 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000014?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.57s
+
+Teste #071 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000015?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.61s
+
+Teste #072 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000016?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.56s
+
+Teste #073 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000017?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.51s
+
+Teste #074 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000018?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.93s
+
+Teste #075 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000019?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 9.43s
+
+Teste #076 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000020?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.81s
+
+Teste #077 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000021?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.12s
+
+Teste #078 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000022?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 9.18s
+
+Teste #079 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000023?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.30s
+
+Teste #080 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000024?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.68s
+
+Teste #081 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000025?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 9.04s
+
+Teste #082 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000026?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.41s
+
+Teste #083 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000027?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.41s
+
+Teste #084 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000028?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.32s
+
+Teste #085 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000029?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.98s
+
+Teste #086 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000030?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 9.37s
+
+Teste #087 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000031?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.45s
+
+Teste #088 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000032?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.94s
+
+Teste #089 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000033?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.46s
+
+Teste #090 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000034?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 9.05s
+
+Teste #091 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000035?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.06s
+
+Teste #092 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000036?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.14s
+
+Teste #093 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000037?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.80s
+
+Teste #094 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000038?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.21s
+
+Teste #095 [VOLUME_CPF]: ✅ SUCESSO
+Query: Quem é 10000000039?
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.91s
+
+Teste #096 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5001
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.72s
+
+Teste #097 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5002
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.72s
+
+Teste #098 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5003
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.52s
+
+Teste #099 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5004
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.18s
+
+Teste #100 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5005
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.21s
+
+Teste #101 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5006
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.60s
+
+Teste #102 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5007
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.58s
+
+Teste #103 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5008
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.65s
+
+Teste #104 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5009
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.45s
+
+Teste #105 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5010
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.50s
+
+Teste #106 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5011
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.45s
+
+Teste #107 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5012
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.51s
+
+Teste #108 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5013
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.70s
+
+Teste #109 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5014
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.70s
+
+Teste #110 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5015
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.54s
+
+Teste #111 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5016
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.42s
+
+Teste #112 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5017
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.57s
+
+Teste #113 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5018
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.89s
+
+Teste #114 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5019
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.07s
+
+Teste #115 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5020
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.83s
+
+Teste #116 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5021
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.15s
+
+Teste #117 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5022
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.39s
+
+Teste #118 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5023
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.18s
+
+Teste #119 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5024
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.61s
+
+Teste #120 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5025
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.47s
+
+Teste #121 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5026
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.02s
+
+Teste #122 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5027
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.46s
+
+Teste #123 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5028
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.57s
+
+Teste #124 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5029
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.36s
+
+Teste #125 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5030
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.50s
+
+Teste #126 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5031
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.25s
+
+Teste #127 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5032
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.43s
+
+Teste #128 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5033
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.72s
+
+Teste #129 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5034
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.97s
+
+Teste #130 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5035
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.37s
+
+Teste #131 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5036
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.90s
+
+Teste #132 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5037
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.52s
+
+Teste #133 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5038
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.55s
+
+Teste #134 [VOLUME_CASOS]: ✅ SUCESSO
+Query: Caso número 5039
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.66s
+
+Teste #135 [MULTIHOP]: ❌ FALHA
+Query: Telefones de quem possui placa ZZZ-1001
+Detalhes: Tool: ❌ | Keywords: 0/3
+Tempo: 5.79s
+
+Teste #136 [MULTIHOP]: ❌ FALHA
+Query: Telefones de quem possui placa ZZZ-1002
+Detalhes: Tool: ❌ | Keywords: 3/3
+Tempo: 5.18s
+
+Teste #137 [MULTIHOP]: ❌ FALHA
+Query: Telefones de quem possui placa ZZZ-1003
+Detalhes: Tool: ❌ | Keywords: 2/3
+Tempo: 8.32s
+
+Teste #138 [MULTIHOP]: ❌ FALHA
+Query: Telefones de quem possui placa ZZZ-1004
+Detalhes: Tool: ❌ | Keywords: 2/3
+Tempo: 7.78s
+
+Teste #139 [MULTIHOP]: ❌ FALHA
+Query: Telefones de quem possui placa ZZZ-1005
+Detalhes: Tool: ❌ | Keywords: 3/3
+Tempo: 8.08s
+
+Teste #140 [MULTIHOP]: ❌ FALHA
+Query: Telefones de quem possui placa ZZZ-1006
+Detalhes: Tool: ❌ | Keywords: 3/3
+Tempo: 7.79s
+
+Teste #141 [MULTIHOP]: ❌ FALHA
+Query: Telefones de quem possui placa ZZZ-1007
+Detalhes: Tool: ❌ | Keywords: 3/3
+Tempo: 8.33s
+
+Teste #142 [MULTIHOP]: ❌ FALHA
+Query: Telefones de quem possui placa ZZZ-1008
+Detalhes: Tool: ❌ | Keywords: 2/3
+Tempo: 7.45s
+
+Teste #143 [MULTIHOP]: ❌ FALHA
+Query: Telefones de quem possui placa ZZZ-1009
+Detalhes: Tool: ❌ | Keywords: 2/3
+Tempo: 8.30s
+
+Teste #144 [MENSAGENS_CPF]: ❌ FALHA
+Query: Mensagens WhatsApp do CPF 88800089800
+Detalhes: Tool: ❌ | Keywords: 0/3
+Tempo: 6.18s
+
+Teste #145 [MENSAGENS_CPF]: ❌ FALHA
+Query: Mensagens WhatsApp do CPF 88800090800
+Detalhes: Tool: ❌ | Keywords: 0/3
+Tempo: 3.20s
+
+Teste #146 [MENSAGENS_CPF]: ❌ FALHA
+Query: Mensagens WhatsApp do CPF 88800091800
+Detalhes: Tool: ❌ | Keywords: 0/3
+Tempo: 3.47s
+
+Teste #147 [MENSAGENS_CPF]: ❌ FALHA
+Query: Mensagens WhatsApp do CPF 88800092800
+Detalhes: Tool: ❌ | Keywords: 0/3
+Tempo: 3.49s
+
+Teste #148 [MENSAGENS_CPF]: ❌ FALHA
+Query: Mensagens WhatsApp do CPF 88800093800
+Detalhes: Tool: ❌ | Keywords: 0/3
+Tempo: 3.49s
+
+Teste #149 [MENSAGENS_CPF]: ❌ FALHA
+Query: Mensagens WhatsApp do CPF 88800094800
+Detalhes: Tool: ❌ | Keywords: 0/3
+Tempo: 3.20s
+
+Teste #150 [MENSAGENS_CPF]: ❌ FALHA
+Query: Mensagens WhatsApp do CPF 88800095800
+Detalhes: Tool: ❌ | Keywords: 0/3
+Tempo: 3.47s
+
+Teste #151 [MENSAGENS_CPF]: ❌ FALHA
+Query: Mensagens WhatsApp do CPF 88800096800
+Detalhes: Tool: ❌ | Keywords: 0/3
+Tempo: 3.47s
+
+Teste #152 [MENSAGENS_CPF]: ❌ FALHA
+Query: Mensagens WhatsApp do CPF 88800097800
+Detalhes: Tool: ❌ | Keywords: 0/3
+Tempo: 3.48s
+
+Teste #153 [ACUSACOES_TEL]: ❌ FALHA
+Query: Crimes de quem usa telefone (21) 98001-1001
+Detalhes: Tool: ❌ | Keywords: 2/2
+Tempo: 5.51s
+
+Teste #154 [ACUSACOES_TEL]: ❌ FALHA
+Query: Crimes de quem usa telefone (21) 98002-1002
+Detalhes: Tool: ❌ | Keywords: 2/2
+Tempo: 8.91s
+
+Teste #155 [ACUSACOES_TEL]: ❌ FALHA
+Query: Crimes de quem usa telefone (21) 98003-1003
+Detalhes: Tool: ❌ | Keywords: 2/2
+Tempo: 7.86s
+
+Teste #156 [ACUSACOES_TEL]: ❌ FALHA
+Query: Crimes de quem usa telefone (21) 98004-1004
+Detalhes: Tool: ❌ | Keywords: 2/2
+Tempo: 9.37s
+
+Teste #157 [ACUSACOES_TEL]: ❌ FALHA
+Query: Crimes de quem usa telefone (21) 98005-1005
+Detalhes: Tool: ❌ | Keywords: 2/2
+Tempo: 8.28s
+
+Teste #158 [ACUSACOES_TEL]: ❌ FALHA
+Query: Crimes de quem usa telefone (21) 98006-1006
+Detalhes: Tool: ❌ | Keywords: 2/2
+Tempo: 9.64s
+
+Teste #159 [ACUSACOES_TEL]: ❌ FALHA
+Query: Crimes de quem usa telefone (21) 98007-1007
+Detalhes: Tool: ❌ | Keywords: 2/2
+Tempo: 7.91s
+
+Teste #160 [ACUSACOES_TEL]: ❌ FALHA
+Query: Crimes de quem usa telefone (21) 98008-1008
+Detalhes: Tool: ❌ | Keywords: 2/2
+Tempo: 8.20s
+
+Teste #161 [ACUSACOES_TEL]: ❌ FALHA
+Query: Crimes de quem usa telefone (21) 98009-1009
+Detalhes: Tool: ❌ | Keywords: 2/2
+Tempo: 8.58s
+
+Teste #161 [EDGE_CASES]: ✅ SUCESSO
+Query: CPF 1
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 6.66s
+
+Teste #162 [EDGE_CASES]: ✅ SUCESSO
+Query: BUSCAR PESSOA CPF 12345678900
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.78s
+
+Teste #163 [EDGE_CASES]: ✅ SUCESSO
+Query: buscar pessoa cpf 12345678900
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.19s
+
+Teste #164 [EDGE_CASES]: ✅ SUCESSO
+Query:   Buscar   CPF   12345678900  
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 9.18s
+
+Teste #165 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000165
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.52s
+
+Teste #166 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000166
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.60s
+
+Teste #167 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000167
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.00s
+
+Teste #168 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000168
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.03s
+
+Teste #169 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000169
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.69s
+
+Teste #170 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000170
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.54s
+
+Teste #171 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000171
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.25s
+
+Teste #172 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000172
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.09s
+
+Teste #173 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000173
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.26s
+
+Teste #174 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000174
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.00s
+
+Teste #175 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000175
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.18s
+
+Teste #176 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000176
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.53s
+
+Teste #177 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000177
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.84s
+
+Teste #178 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000178
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.50s
+
+Teste #179 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000179
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.16s
+
+Teste #180 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000180
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.36s
+
+Teste #181 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000181
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.92s
+
+Teste #182 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000182
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.83s
+
+Teste #183 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000183
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.64s
+
+Teste #184 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000184
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.84s
+
+Teste #185 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000185
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.78s
+
+Teste #186 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000186
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.67s
+
+Teste #187 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000187
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 9.13s
+
+Teste #188 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000188
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.45s
+
+Teste #189 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000189
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.81s
+
+Teste #190 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000190
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.98s
+
+Teste #191 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000191
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.31s
+
+Teste #192 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000192
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.92s
+
+Teste #193 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000193
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.78s
+
+Teste #194 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000194
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.35s
+
+Teste #195 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000195
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.10s
+
+Teste #196 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000196
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.02s
+
+Teste #197 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000197
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.73s
+
+Teste #198 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000198
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.77s
+
+Teste #199 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000199
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.30s
+
+Teste #200 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000200
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.86s
+
+Teste #201 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000201
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.59s
+
+Teste #202 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000202
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.62s
+
+Teste #203 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000203
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.10s
+
+Teste #204 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000204
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.54s
+
+Teste #205 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000205
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.22s
+
+Teste #206 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000206
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.69s
+
+Teste #207 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000207
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.47s
+
+Teste #208 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000208
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.95s
+
+Teste #209 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000209
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.92s
+
+Teste #210 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000210
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.65s
+
+Teste #211 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000211
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.97s
+
+Teste #212 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000212
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.11s
+
+Teste #213 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000213
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.07s
+
+Teste #214 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000214
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.42s
+
+Teste #215 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000215
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.80s
+
+Teste #216 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000216
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.75s
+
+Teste #217 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000217
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.75s
+
+Teste #218 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000218
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.08s
+
+Teste #219 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000219
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.64s
+
+Teste #220 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000220
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.20s
+
+Teste #221 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000221
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.64s
+
+Teste #222 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000222
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 8.01s
+
+Teste #223 [PREENCHIMENTO]: ✅ SUCESSO
+Query: CPF 90000000223
+Detalhes: Tool: ✅ | Keywords: 3/3
+Tempo: 7.98s
+
+
+================================================================================
+COMPARAÇÃO COM BASELINE
+================================================================================
+GPT-OSS-20B (CPU, 20B params): 201/224 (89.7%) em ~7 horas
+Agent v6.0 (Qwen 3B + CoT):    191/224 (85.3%) em 28.4 minutos
+
+🚀 Speedup: 15x mais rápido
